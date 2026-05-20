@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Spoon Bakery | Vegan Dessert Jars · Charlotte, NC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #EEF7FC;
+    --warm-white: #F5FBFE;
+    --caramel: #0D1B3E;
+    --caramel-light: #1E3160;
+    --chocolate: #0D1B3E;
+    --berry: #1E3160;
+    --berry-light: #2A4480;
+    --matcha: #4A7A9B;
+    --lemon: #B8D8E8;
+    --text-dark: #0D1B3E;
+    --text-mid: #2A4A6E;
+    --text-light: #5A7A9A;
+    --border: rgba(13,27,62,0.12);
+    --powder: #B8D8E8;
+    --ice: #D8ECF4;
+    --navy: #0D1B3E;
+    --blue-accent: #4A9CC4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(238,247,252,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--chocolate);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo span { color: var(--blue-accent, #4A9CC4); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--blue-accent, #4A9CC4); }
+  .nav-cta {
+    background: var(--chocolate);
+    color: var(--cream) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.1em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--caramel) !important; color: white !important; }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ══ HOME PAGE ══ */
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px 80px 80px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue-accent, #4A9CC4);
+    font-weight: 500;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: #1E3160;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 5.5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--chocolate);
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--blue-accent, #4A9CC4);
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 48px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--chocolate);
+    color: var(--cream);
+    padding: 16px 32px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: #1E3160; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--blue-accent, #4A9CC4); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--chocolate);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    background: linear-gradient(145deg, #0D1B3E 0%, #162850 60%, #0A1428 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(74,156,196,0.3) 0%, transparent 60%);
+  }
+  .hero-jar-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .jar-svg-wrap {
+    filter: drop-shadow(0 40px 60px rgba(0,0,0,0.5));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-flavor-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 32px;
+    max-width: 340px;
+  }
+  .flavor-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+  }
+  .hero-badge {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    width: 90px;
+    height: 90px;
+    background: var(--navy-mid, #1E3160);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: rotate-slow 12s linear infinite;
+  }
+  .hero-badge-text {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Marquee */
+  .marquee-section {
+    background: var(--chocolate);
+    padding: 18px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 24px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    background: #1E3160;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Signature section */
+  .signature-section {
+    padding: 120px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .signature-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-accent, #4A9CC4);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .signature-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--chocolate);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+  .signature-heading em {
+    font-style: italic;
+    color: var(--blue-accent, #4A9CC4);
+  }
+  .signature-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+  .values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--warm-white);
+  }
+  .value-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .value-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--chocolate);
+    margin-bottom: 4px;
+  }
+  .value-desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* Jar cards right side */
+  .signature-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .mini-jar-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .mini-jar-card:hover {
+    border-color: var(--blue-accent, #4A9CC4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(200,132,58,0.12);
+  }
+  .mini-jar-card:first-child {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    text-align: left;
+    background: linear-gradient(135deg, #0D1B3E 0%, #162850 100%);
+    color: white;
+  }
+  .mini-jar-emoji { font-size: 2.5rem; }
+  .mini-jar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--chocolate);
+    margin: 10px 0 6px;
+  }
+  .mini-jar-card:first-child .mini-jar-name { color: var(--cream); font-size: 1.2rem; }
+  .mini-jar-layers {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .mini-jar-card:first-child .mini-jar-layers { color: rgba(255,255,255,0.6); }
+  .mini-jar-price {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--blue-accent, #4A9CC4);
+    margin-top: 8px;
+  }
+
+  /* Reviews */
+  .reviews-section {
+    background: linear-gradient(145deg, #0D1B3E 0%, #162850 100%);
+    padding: 100px 80px;
+    overflow: hidden;
+  }
+  .reviews-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+  .reviews-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    color: var(--cream);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .reviews-title em { font-style: italic; color: var(--blue-accent, #4A9CC4); }
+  .reviews-stars {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue-accent, #4A9CC4);
+    font-size: 0.85rem;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 32px 28px;
+    position: relative;
+  }
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--blue-accent, #4A9CC4);
+    line-height: 0.8;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .review-name {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-accent, #4A9CC4);
+    font-weight: 500;
+  }
+
+  /* Instagram */
+  .instagram-section {
+    padding: 100px 80px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-accent, #4A9CC4);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--chocolate);
+    letter-spacing: -0.02em;
+  }
+  .insta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-accent, #4A9CC4);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid var(--caramel);
+    padding-bottom: 2px;
+  }
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .insta-item {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .insta-item-inner {
+    font-size: 3rem;
+    transition: transform 0.3s;
+  }
+  .insta-item:hover .insta-item-inner { transform: scale(1.1); }
+  .insta-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--chocolate);
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.3s;
+  }
+  .insta-item:hover .insta-overlay { opacity: 0.88; }
+  .insta-overlay span {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    font-weight: 500;
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    margin: 0 80px 100px;
+    background: linear-gradient(135deg, #1E3160 0%, #0D1B3E 100%);
+    border-radius: 8px;
+    padding: 72px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cta-banner::after {
+    content: '';
+    position: absolute;
+    right: 100px;
+    bottom: -80px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .cta-text .cta-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .cta-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .cta-heading em { font-style: italic; }
+  .cta-banner .btn-primary {
+    background: white;
+    color: var(--chocolate);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .cta-banner .btn-primary:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    background: linear-gradient(145deg, #0D1B3E 0%, #162850 100%);
+    padding: 80px 80px 40px;
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 40px;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 14px;
+  }
+  .footer-brand-name span { color: var(--blue-accent, #4A9CC4); }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+  .footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .footer-social-btn:hover { background: #1E3160; }
+  .footer-col-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .footer-links a:hover { color: var(--blue-accent, #4A9CC4); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ══ DESSERT JARS PAGE ══ */
+  .jars-hero {
+    padding-top: 72px;
+    background: linear-gradient(145deg, #0D1B3E 0%, #162850 60%, #0A1428 100%);
+    min-height: 42vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .jars-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(74,156,196,0.25) 0%, transparent 60%);
+  }
+  .jars-hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 80px;
+  }
+  .jars-hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-accent, #4A9CC4);
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .jars-hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--caramel-light);
+  }
+  .jars-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: -0.03em;
+    line-height: 1.0;
+    margin-bottom: 24px;
+  }
+  .jars-hero-title em { font-style: italic; color: var(--blue-accent, #4A9CC4); }
+  .jars-hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* Shipping banner */
+  .shipping-bar {
+    background: var(--navy-mid, #1E3160);
+    padding: 14px 80px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+  }
+  .ship-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: white;
+  }
+  .ship-item::after {
+    content: '·';
+    margin-left: 38px;
+    color: rgba(255,255,255,0.4);
+  }
+  .ship-item:last-child::after { display: none; }
+
+  /* Filter */
+  .shop-container {
+    padding: 80px;
+  }
+  .shop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .shop-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--chocolate);
+    letter-spacing: -0.02em;
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+  }
+  .filter-tab {
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-mid);
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--chocolate);
+    color: var(--cream);
+    border-color: var(--chocolate);
+  }
+
+  /* Jar Grid */
+  .jars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .jar-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--warm-white);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .jar-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(60,30,10,0.12);
+    border-color: var(--blue-accent, #4A9CC4);
+  }
+  .jar-card-img {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .jar-card-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #1E3160;
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .jar-card-body {
+    padding: 24px 24px 28px;
+  }
+  .jar-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--chocolate);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .jar-layers-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue-accent, #4A9CC4);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .jar-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  .jar-layer {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .jar-layer::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 1px;
+    background: #1E3160;
+    flex-shrink: 0;
+  }
+  .jar-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .jar-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--chocolate);
+  }
+  .jar-price span {
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-left: 2px;
+  }
+  .add-to-cart {
+    background: var(--chocolate);
+    color: var(--cream);
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .add-to-cart:hover { background: #1E3160; }
+
+  /* Flavor colors */
+  .jar-bg-berry { background: linear-gradient(135deg, #D8ECF4 0%, #C0DFF0 100%); }
+  .jar-bg-matcha { background: linear-gradient(135deg, #E4F2FA 0%, #CCE6F5 100%); }
+  .jar-bg-lemon { background: linear-gradient(135deg, #EEF7FC 0%, #D8ECF4 100%); }
+  .jar-bg-caramel { background: linear-gradient(135deg, #E0EFF8 0%, #C8E2F2 100%); }
+  .jar-bg-chocolate { background: linear-gradient(135deg, #DAECf8 0%, #C0DCEE 100%); }
+  .jar-bg-peach { background: linear-gradient(135deg, #ECF5FB 0%, #D0E8F5 100%); }
+
+  /* Jar illustration SVG */
+  .jar-illustration {
+    width: 120px;
+    height: 160px;
+  }
+
+  /* Info strip */
+  .info-strip {
+    margin: 60px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .info-cell {
+    padding: 36px 28px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .info-cell:last-child { border-right: none; }
+  .info-cell-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .info-cell-title {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--chocolate);
+    margin-bottom: 6px;
+  }
+  .info-cell-desc { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+  /* Cart notification */
+  .cart-notif {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--chocolate);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.3s;
+    z-index: 200;
+    pointer-events: none;
+  }
+  .cart-notif.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive basics */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 400px; }
+    .signature-section { grid-template-columns: 1fr; }
+    .jars-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero-left { padding: 60px 24px; }
+    .signature-section, .instagram-section, .shop-container { padding: 60px 24px; }
+    .jars-grid { grid-template-columns: 1fr; }
+    .cta-banner { margin: 0 24px 60px; padding: 48px 32px; flex-direction: column; }
+    footer { padding: 60px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .info-strip { grid-template-columns: 1fr 1fr; margin: 40px 24px; }
+    .info-cell:nth-child(2) { border-right: none; }
+    .shipping-bar { padding: 12px 24px; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .ship-item::after { display: none; }
+    .jars-hero-content { padding: 60px 24px; }
+    .shop-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    Sweet<span>Spoon</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('jars')" id="nav-jars">Dessert Jars</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">FAQ</a></li>
+    <li><a onclick="showPage('jars')" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Vegan · Charlotte, NC · Est. 2021</div>
+      <h1 class="hero-title">2 desserts.<br><em>1 jar.</em><br>Life changing.</h1>
+      <p class="hero-sub">Handcrafted, plant-based dessert jars made from scratch. Real ingredients, no artificial flavors, no dyes — just pure joy in every layer.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('jars')">Shop Dessert Jars →</button>
+        <button class="btn-secondary" onclick="showPage('jars')">Explore All Flavors</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">4+</span>
+          <span class="hero-stat-label">Years Baking</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">Plant Based</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">★ 5.0</span>
+          <span class="hero-stat-label">Google Reviews</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-badge">
+        <span class="hero-badge-text">Always<br>from<br>Scratch</span>
+      </div>
+      <div class="hero-jar-visual">
+        <div class="jar-svg-wrap">
+          <svg class="jar-illustration" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:180px;height:240px;">
+            <!-- Lid -->
+            <rect x="20" y="8" width="80" height="18" rx="4" fill="#B8D8E8"/>
+            <rect x="14" y="22" width="92" height="10" rx="3" fill="#1E3160"/>
+            <!-- Jar body -->
+            <path d="M18 32 Q12 36 12 50 L12 140 Q12 150 20 152 L100 152 Q108 150 108 140 L108 50 Q108 36 102 32 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            <!-- Layer 3: Cookie base -->
+            <path d="M12 128 L12 140 Q12 150 20 152 L100 152 Q108 150 108 140 L108 128 Z" fill="#8B5E3C"/>
+            <!-- Layer 2: Cream -->
+            <path d="M12 100 L12 128 L108 128 L108 100 Z" fill="rgba(255,255,255,0.9)"/>
+            <!-- Cream wavy top -->
+            <path d="M12 100 Q27 92 42 100 Q57 108 72 100 Q87 92 108 100" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="8"/>
+            <!-- Layer 1: Berry cake -->
+            <path d="M18 32 L102 32 L108 100 L12 100 Z" fill="#4A9CC4" opacity="0.85"/>
+            <!-- Berries decoration -->
+            <circle cx="45" cy="68" r="6" fill="#0D1B3E" opacity="0.5"/>
+            <circle cx="65" cy="58" r="5" fill="#0D1B3E" opacity="0.5"/>
+            <circle cx="78" cy="72" r="4" fill="#0D1B3E" opacity="0.4"/>
+            <circle cx="35" cy="78" r="4" fill="#0D1B3E" opacity="0.35"/>
+            <!-- Shine -->
+            <path d="M24 42 Q28 36 36 38" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 54 Q25 50 30 52" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hero-flavor-tags">
+          <span class="flavor-tag">🍓 Strawberry Matcha</span>
+          <span class="flavor-tag">🍋 Key Lime Pie</span>
+          <span class="flavor-tag">🍯 Honeybun</span>
+          <span class="flavor-tag">🍑 Peaches & Cream</span>
+          <span class="flavor-tag">🍫 Caramel Brownie</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marquee">
+      <span class="marquee-item">Always from Scratch <span class="marquee-dot"></span></span>
+      <span class="marquee-item">No Artificial Flavors <span class="marquee-dot"></span></span>
+      <span class="marquee-item">100% Plant Based <span class="marquee-dot"></span></span>
+      <span class="marquee-item">No Dyes <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Nationwide Shipping <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Charlotte Local Delivery <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Always from Scratch <span class="marquee-dot"></span></span>
+      <span class="marquee-item">No Artificial Flavors <span class="marquee-dot"></span></span>
+      <span class="marquee-item">100% Plant Based <span class="marquee-dot"></span></span>
+      <span class="marquee-item">No Dyes <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Nationwide Shipping <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Charlotte Local Delivery <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- SIGNATURE SECTION -->
+  <section class="signature-section">
+    <div>
+      <div class="signature-label">Our Promise</div>
+      <h2 class="signature-heading">Desserts that <em>actually</em> taste<br>like they should.</h2>
+      <p class="signature-body">Every jar is built from the ground up — real flavors, quality ingredients, and no shortcuts. Vegan doesn't mean bland, it means we work harder to make every bite unforgettable.</p>
+      <div class="values-list">
+        <div class="value-item">
+          <span class="value-icon">🌱</span>
+          <div>
+            <div class="value-title">Always Plant Based</div>
+            <div class="value-desc">Every single ingredient is vegan — no compromises, no hidden animal products.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon">🚫</span>
+          <div>
+            <div class="value-title">No Artificial Anything</div>
+            <div class="value-desc">Real flavors from real ingredients. No dyes, no artificial colors or flavors, ever.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon">🍳</span>
+          <div>
+            <div class="value-title">Made from Scratch</div>
+            <div class="value-desc">Every jar is handcrafted in small batches. Nothing out of a box, nothing premixed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="signature-right">
+      <div class="mini-jar-card" onclick="showPage('jars')">
+        <span class="mini-jar-emoji">⭐</span>
+        <div>
+          <div class="mini-jar-name">Fan Favorite</div>
+          <div class="mini-jar-layers">Our bestselling Strawberry Matcha jar combines earthy matcha cake with bright strawberry purée and a vanilla blondie base.</div>
+          <div class="mini-jar-price" style="color:var(--caramel-light);margin-top:10px;">$12 · Shop Now →</div>
+        </div>
+      </div>
+      <div class="mini-jar-card" onclick="showPage('jars')">
+        <div class="mini-jar-emoji">🍓</div>
+        <div class="mini-jar-name">Strawberry Lemonade</div>
+        <div class="mini-jar-layers">Lemon cake · Vanilla frosting · Strawberry preserves · Lemon bar</div>
+        <div class="mini-jar-price" style="color:#4A9CC4">$12</div>
+      </div>
+      <div class="mini-jar-card" onclick="showPage('jars')">
+        <div class="mini-jar-emoji">🍯</div>
+        <div class="mini-jar-name">Honeybun Donut</div>
+        <div class="mini-jar-layers">Honeybun cake · Vanilla frosting · Cinnamon roll donut slab</div>
+        <div class="mini-jar-price" style="color:#4A9CC4">$12</div>
+      </div>
+      <div class="mini-jar-card" onclick="showPage('jars')">
+        <div class="mini-jar-emoji">🍑</div>
+        <div class="mini-jar-name">Peaches & Cream</div>
+        <div class="mini-jar-layers">Peach cake · Vanilla frosting · Peach crumble</div>
+        <div class="mini-jar-price" style="color:#4A9CC4">$12</div>
+      </div>
+      <div class="mini-jar-card" onclick="showPage('jars')">
+        <div class="mini-jar-emoji">🍫</div>
+        <div class="mini-jar-name">Caramel Brownie</div>
+        <div class="mini-jar-layers">Brownie · Caramel · Vanilla frosting</div>
+        <div class="mini-jar-price" style="color:#4A9CC4">$12</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section">
+    <div class="reviews-header">
+      <h2 class="reviews-title">"These are<br><em>magical."</em></h2>
+      <div class="reviews-stars">★★★★★ &nbsp;5.0 on Google</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">These are magical. I honestly couldn't believe they were vegan. The layers are perfect and the flavors are so genuine — like someone actually baked with love and intention.</p>
+        <div class="review-name">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">Best dessert ever! I've ordered from Sweet Spoon Bakery multiple times now and the quality is always consistent. The Strawberry Matcha is absolutely life-changing.</p>
+        <div class="review-name">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">My non-vegan family couldn't stop raving. We ordered a variety pack and every single jar was devoured. This bakery is doing something truly special for Charlotte.</p>
+        <div class="review-name">— Google Reviewer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="instagram-section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Follow Along</div>
+        <div class="section-title">@sweetspoonbake</div>
+      </div>
+      <a href="https://www.instagram.com/sweetspoonbake/" target="_blank" class="insta-link">View Instagram ↗</a>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-item"><div class="insta-item-inner">🍓</div><div class="insta-overlay"><span>Strawberry Donut Jar</span></div></div>
+      <div class="insta-item"><div class="insta-item-inner">🍵</div><div class="insta-overlay"><span>Matcha Season</span></div></div>
+      <div class="insta-item"><div class="insta-item-inner">🍯</div><div class="insta-overlay"><span>Honeybun Magic</span></div></div>
+      <div class="insta-item"><div class="insta-item-inner">🍑</div><div class="insta-overlay"><span>Peaches & Cream</span></div></div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <div class="cta-text">
+      <div class="cta-label">Ready to taste the difference?</div>
+      <div class="cta-heading">Order today.<br><em>Ship nationwide.</em></div>
+    </div>
+    <button class="btn-primary" onclick="showPage('jars')">Shop All Jars →</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Sweet<span>Spoon</span> Bakery</div>
+        <p class="footer-tagline">"2 desserts. 1 jar. Life changing."</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/sweetspoonbake/" target="_blank" class="footer-social-btn">📸</a>
+          <a href="http://www.facebook.com/sweetspoonbake" target="_blank" class="footer-social-btn">👍</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('jars')">Dessert Jars</a></li>
+          <li><a onclick="showPage('jars')">New Flavors</a></li>
+          <li><a onclick="showPage('jars')">Gift Boxes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Info</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@sweetspoonbakery.com">hello@sweetspoonbakery.com</a></li>
+          <li><a href="#">Charlotte, NC</a></li>
+          <li><a href="#">Nationwide Shipping</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 The Sweet Spoon Bakery · Charlotte, NC</span>
+      <span>Made with 🌱 & love</span>
+    </div>
+  </footer>
+
+</div><!-- /home page -->
+
+
+<!-- ══════════════ DESSERT JARS PAGE ══════════════ -->
+<div id="page-jars" class="page">
+
+  <!-- HERO -->
+  <section class="jars-hero">
+    <div class="jars-hero-content">
+      <div class="jars-hero-eyebrow">Sweet Spoon Bakery · Charlotte, NC</div>
+      <h1 class="jars-hero-title">Dessert <em>Jars</em></h1>
+      <p class="jars-hero-sub">Two desserts layered in one jar. Handcrafted from scratch, 100% vegan, no artificial flavors or dyes. Every jar is a little moment of joy.</p>
+    </div>
+  </section>
+
+  <!-- SHIPPING BAR -->
+  <div class="shipping-bar">
+    <div class="ship-item">🚚 Nationwide Shipping Available</div>
+    <div class="ship-item">📍 Charlotte Delivery Wed–Fri</div>
+    <div class="ship-item">🎪 Pickup at Local Events</div>
+    <div class="ship-item">✅ No Minimum Order</div>
+  </div>
+
+  <!-- SHOP -->
+  <div class="shop-container">
+    <div class="shop-header">
+      <div class="shop-title">All Flavors — $12 each</div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterJars('all', this)">All</button>
+        <button class="filter-tab" onclick="filterJars('fruity', this)">Fruity</button>
+        <button class="filter-tab" onclick="filterJars('cozy', this)">Cozy & Warm</button>
+        <button class="filter-tab" onclick="filterJars('chocolate', this)">Chocolate</button>
+      </div>
+    </div>
+
+    <div class="jars-grid" id="jars-grid">
+
+      <div class="jar-card" data-tags="fruity">
+        <div class="jar-card-img jar-bg-matcha">
+          🍵
+          <div class="jar-card-badge">Fan Favorite</div>
+        </div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Strawberry Matcha</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Matcha Cake</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Strawberry Purée</div>
+            <div class="jar-layer">Vanilla Blondie</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Strawberry Matcha')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="fruity">
+        <div class="jar-card-img jar-bg-berry">🍓</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Strawberry Lemonade</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Lemon Cake</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Strawberry Preserves</div>
+            <div class="jar-layer">Lemon Bar (blondie crust)</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Strawberry Lemonade')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="cozy">
+        <div class="jar-card-img jar-bg-caramel">🍯</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Honeybun Donut</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Honeybun Cake</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Cinnamon Roll Donut Slab</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Honeybun Donut')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="chocolate">
+        <div class="jar-card-img jar-bg-chocolate">🍫</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Caramel Brownie</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Rich Brownie</div>
+            <div class="jar-layer">Caramel Sauce</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Caramel Brownie')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="chocolate cozy">
+        <div class="jar-card-img jar-bg-chocolate">🍪</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Cookie Jar</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Soft Cookie Crumbles</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Brownie Slab</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Cookie Jar')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="chocolate">
+        <div class="jar-card-img jar-bg-chocolate">🌙</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Brownie Dream</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Fudgy Brownie</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Cookie Dough Slab</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Brownie Dream')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="fruity">
+        <div class="jar-card-img jar-bg-lemon">🍋</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Key Lime Pie</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Lime Cake</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Key Lime Pie</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Key Lime Pie')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="fruity cozy">
+        <div class="jar-card-img jar-bg-peach">🍑</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Peaches & Cream</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Peach Cake (fresh peaches)</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Peach Crumble</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Peaches & Cream')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-card" data-tags="fruity cozy">
+        <div class="jar-card-img jar-bg-berry">🍓</div>
+        <div class="jar-card-body">
+          <div class="jar-card-name">Strawberry Donut</div>
+          <div class="jar-layers-label">Layers</div>
+          <div class="jar-layers">
+            <div class="jar-layer">Vanilla Cake with Strawberries</div>
+            <div class="jar-layer">Vanilla Frosting</div>
+            <div class="jar-layer">Strawberry Donut Slab</div>
+          </div>
+          <div class="jar-card-footer">
+            <div class="jar-price">$12<span>+ tax</span></div>
+            <button class="add-to-cart" onclick="addToCart('Strawberry Donut')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-cell">
+      <div class="info-cell-icon">📦</div>
+      <div class="info-cell-title">Nationwide Shipping</div>
+      <div class="info-cell-desc">We ship our jars carefully packaged to arrive fresh anywhere in the US.</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">🚗</div>
+      <div class="info-cell-title">Charlotte Delivery</div>
+      <div class="info-cell-desc">Wednesday through Friday delivery in Charlotte. Select your date at checkout.</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">🎪</div>
+      <div class="info-cell-title">Pop-Up Events</div>
+      <div class="info-cell-desc">Find us at local Charlotte markets. Check the Events page for upcoming dates.</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-icon">🌱</div>
+      <div class="info-cell-title">Always Vegan</div>
+      <div class="info-cell-desc">Every ingredient is plant-based. No artificial flavors, no dyes, no exceptions.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Sweet<span>Spoon</span> Bakery</div>
+        <p class="footer-tagline">"2 desserts. 1 jar. Life changing."</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/sweetspoonbake/" target="_blank" class="footer-social-btn">📸</a>
+          <a href="http://www.facebook.com/sweetspoonbake" target="_blank" class="footer-social-btn">👍</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('jars')">Dessert Jars</a></li>
+          <li><a onclick="showPage('jars')">New Flavors</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Info</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@sweetspoonbakery.com">hello@sweetspoonbakery.com</a></li>
+          <li><a>Charlotte, NC</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 The Sweet Spoon Bakery · Charlotte, NC</span>
+      <span>Made with 🌱 & love</span>
+    </div>
+  </footer>
+
+</div><!-- /jars page -->
+
+<!-- Cart notification -->
+<div class="cart-notif" id="cart-notif">✓ Added to cart!</div>
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('nav-' + page)?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterJars(tag, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.jar-card').forEach(card => {
+      if (tag === 'all' || card.dataset.tags.includes(tag)) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function addToCart(name) {
+    const notif = document.getElementById('cart-notif');
+    notif.textContent = '✓ ' + name + ' added!';
+    notif.classList.add('show');
+    setTimeout(() => notif.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
